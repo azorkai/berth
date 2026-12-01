@@ -1,0 +1,53 @@
+[package]
+name = "berth"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "A lightweight native Docker and Podman desktop GUI written in Rust: containers, logs, terminal, images, volumes and networks without Electron."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/azorkai/berth"
+homepage = "https://github.com/azorkai/berth"
+keywords = ["docker", "podman", "gui", "egui", "containers"]
+categories = ["gui", "development-tools"]
+exclude = ["docs/screens/*.new.png", "docs/screens/*.diff.png", "scripts/*.log"]
+
+[features]
+default = []
+# `ssh://` DOCKER_HOST endpoints (needs the OpenSSH client; not available on Windows).
+ssh = ["bollard/ssh"]
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "system_fonts", "glow", "wayland", "x11", "clipboard", "links"] }
+egui = "0.38"
+bollard = { version = "0.22", features = ["ssl"] }
+tokio = { version = "1", default-features = false, features = ["rt", "time", "sync", "macros", "io-util"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+vt100 = "0.18"
+directories = "6"
+log = "0.4"
+anyhow = "1"
+thiserror = "2"
+env_logger = { version = "0.11", default-features = false, features = ["humantime"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Console", "Win32_System_ProcessStatus", "Win32_System_Threading"] }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38", features = ["wgpu", "snapshot"] }
+egui_system_font_provider = "0.38"
+image = { version = "0.25", default-features = false, features = ["png"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "macros"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"
+
+[profile.dev.package."*"]
+opt-level = 2
