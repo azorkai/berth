@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/art/banner.png" width="800" alt="berth, a lightweight native Docker and Podman desktop GUI in Rust: the container list grouped by Compose project with live CPU and memory">
+</p>
+
 # berth
 
 A lightweight native Docker and Podman desktop GUI written in Rust: a fast, Electron-free Docker Desktop dashboard alternative that shows your containers, logs, terminal, images, volumes and networks in one small window. berth connects to the engine you already run (Docker Engine, Podman, Colima, a remote host) and does not install or start one.
