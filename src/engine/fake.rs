@@ -637,7 +637,7 @@ impl Engine for FakeEngine {
                                             return;
                                         }
                                         "whoami" => "root\r\n".into(),
-                                        "hostname" => format!("{}\r\n", &name),
+                                        "hostname" => format!("{name}\r\n"),
                                         "uname -a" => "Linux host 6.6.87.2-microsoft-standard-WSL2 #1 SMP x86_64 GNU/Linux\r\n".into(),
                                         "ls" | "ls -la" => "\x1b[1;34mbin\x1b[0m  \x1b[1;34metc\x1b[0m  \x1b[1;34mhome\x1b[0m  \x1b[1;34mproc\x1b[0m  \x1b[1;34mtmp\x1b[0m  \x1b[1;34musr\x1b[0m  \x1b[1;34mvar\x1b[0m\r\n".into(),
                                         other if other.starts_with("echo ") => format!("{}\r\n", &other[5..]),
