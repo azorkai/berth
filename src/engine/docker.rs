@@ -973,6 +973,8 @@ mod tests {
         assert_eq!(c.ports.len(), 2);
         assert_eq!(c.ports[0].display(), "0.0.0.0:5432->5432/tcp");
         assert_eq!(c.ports[1].display(), "9000/udp");
+        assert_eq!(c.ports[0].short(), "5432→5432");
+        assert_eq!(c.ports[1].short(), "9000/udp");
         assert_eq!(c.networks, vec!["bridge", "shop_default"]);
         assert_eq!(c.mounts.len(), 2);
         assert_eq!(c.mounts[0].name.as_deref(), Some("shop_pgdata"));

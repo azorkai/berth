@@ -36,14 +36,17 @@ struct Shell {
 struct Measure {
     started: Instant,
     seconds: f64,
+    /// The result is printed once; the window needs a few more frames to close.
+    reported: bool,
 }
 
 impl eframe::App for Shell {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.frame(ui);
-        if let Some(m) = &self.measure {
+        if let Some(m) = &mut self.measure {
             ui.ctx().request_repaint_after(Duration::from_millis(200));
-            if m.started.elapsed().as_secs_f64() >= m.seconds {
+            if !m.reported && m.started.elapsed().as_secs_f64() >= m.seconds {
+                m.reported = true;
                 let ws = berth::sysinfo::working_set_bytes();
                 let shown = self.app.core.containers.len();
                 match ws {
@@ -173,6 +176,7 @@ fn run(demo: bool, measure: Option<f64>) -> Result<()> {
                 measure: measure.map(|seconds| Measure {
                     started: Instant::now(),
                     seconds,
+                    reported: false,
                 }),
             }))
         }),

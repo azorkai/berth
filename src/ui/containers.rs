@@ -572,20 +572,36 @@ fn item_row(
     );
 
     if cols.ports > 0.0 {
-        let ports: Vec<String> = c.ports.iter().map(|p| p.display()).collect();
+        // The same port bound on several addresses reads as one entry in the compact form.
+        let mut ports: Vec<String> = Vec::new();
+        for s in c.ports.iter().map(|p| p.short()) {
+            if !ports.contains(&s) {
+                ports.push(s);
+            }
+        }
         let txt = match ports.len() {
             0 => String::new(),
             1 | 2 => ports.join("  "),
             n => format!("{}  +{}", ports[..2].join("  "), n - 2),
         };
+        let ports_w = cols.status - cols.ports - 8.0;
         text_fit(
             &clip,
             pos2(left + cols.ports, cy),
             &txt,
             FontId::monospace(11.5),
             p.muted,
-            cols.status - cols.ports - 8.0,
+            ports_w,
         );
+        if !c.ports.is_empty() {
+            let tip_rect = Rect::from_min_size(
+                pos2(left + cols.ports, rect.top()),
+                vec2(ports_w, rect.height()),
+            );
+            let full: Vec<String> = c.ports.iter().map(|p| p.display()).collect();
+            ui.interact(tip_rect, id.with("ports"), Sense::hover())
+                .on_hover_text(full.join("\n"));
+        }
     }
     let healthy = c.is_healthy();
     let status_color = match healthy {

@@ -71,6 +71,20 @@ pub struct PortMapping {
 }
 
 impl PortMapping {
+    /// Compact form for narrow list columns: `8080→80`, `9000/udp` or `8080→53/udp`. The bind
+    /// address is left out; [`display`](Self::display) has the full text.
+    pub fn short(&self) -> String {
+        let proto = if self.proto == "tcp" {
+            String::new()
+        } else {
+            format!("/{}", self.proto)
+        };
+        match self.public_port {
+            Some(p) => format!("{p}\u{2192}{}{proto}", self.private_port),
+            None => format!("{}{proto}", self.private_port),
+        }
+    }
+
     /// `0.0.0.0:8080->80/tcp` or `5432/tcp` when the port is not published.
     pub fn display(&self) -> String {
         match self.public_port {
